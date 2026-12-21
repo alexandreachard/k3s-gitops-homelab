@@ -4,3 +4,4 @@ resources:
   - renovate
   - cert-manager
   - kube-vip
+  - synology-csi
