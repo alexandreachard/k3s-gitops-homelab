@@ -55,6 +55,8 @@ spec:
     metadata:
       labels:
         app: synology-csi-node
+      annotations:
+        config-revision: "2"
     spec:
       serviceAccount: csi-node-sa
       hostNetwork: true

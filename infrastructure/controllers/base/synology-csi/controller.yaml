@@ -81,6 +81,8 @@ spec:
     metadata:
       labels:
         app: synology-csi-controller
+      annotations:
+        config-revision: "2"
     spec:
       serviceAccountName: csi-controller-sa
       hostNetwork: true
