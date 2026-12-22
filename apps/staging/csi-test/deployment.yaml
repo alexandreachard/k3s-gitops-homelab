@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: csi-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: csi-test
+  template:
+    metadata:
+      labels:
+        app: csi-test
+    spec:
+      securityContext:
+        fsGroup: 1000 # node group ID
+        runAsUser: 1000 # node user ID
+        runAsGroup: 1000 # node group ID
+
+      containers:
+        - name: csi-test
+          image: busybox:1.38.0
+          command:
+            [
+              "sh",
+              "-c",
+              'echo "$(date) $NODE_NAME" >> /data/test.txt; cat /data/test.txt; sleep 3600000',
+            ]
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          securityContext:
+            allowPrivilegeEscalation: false
+
+          volumeMounts:
+            - name: csi-test-data
+              mountPath: /data
+
+      volumes:
+        - name: csi-test-data
+          persistentVolumeClaim:
+            claimName: csi-test-data
+
+      restartPolicy: Always
