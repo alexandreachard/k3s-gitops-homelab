@@ -3,6 +3,7 @@ kind: StorageClass
 metadata:
   name: synology-iscsi-retain
   annotations:
+    kustomize.toolkit.fluxcd.io/force: enabled
 provisioner: csi.san.synology.com
 parameters:
   dsm: ${DSM_IP}

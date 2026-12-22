@@ -4,6 +4,7 @@ metadata:
   name: synology-iscsi
   annotations:
     storageclass.kubernetes.io/is-default-class: "false"
+    kustomize.toolkit.fluxcd.io/force: enabled
 provisioner: csi.san.synology.com
 parameters:
   dsm: ${DSM_IP}
