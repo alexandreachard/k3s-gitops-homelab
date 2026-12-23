@@ -8,3 +8,15 @@ spec:
   resources:
     requests:
       storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: linkding-data-csi
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: synology-iscsi-retain
+  resources:
+    requests:
+      storage: 1Gi
