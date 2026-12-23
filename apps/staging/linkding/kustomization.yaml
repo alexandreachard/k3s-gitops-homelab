@@ -7,3 +7,4 @@ resources:
   - ingress.yaml
   - cloudflare-secret.yaml
   - linkding-container-env-secret.yaml
+  - migrate-job.yaml

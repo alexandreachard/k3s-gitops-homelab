@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: linkding-migrate
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 33
+        runAsGroup: 33
+        fsGroup: 33
+      containers:
+        - name: copy
+          image: busybox:1.38.0
+          command: ["sh", "-c", "cp -rv /old/. /new/ && ls -ln /old /new"]
+          volumeMounts:
+            - name: old
+              mountPath: /old
+              readOnly: true
+            - name: new
+              mountPath: /new
+      volumes:
+        - name: old
+          persistentVolumeClaim:
+            claimName: linkding-data-pvc
+        - name: new
+          persistentVolumeClaim:
+            claimName: linkding-data-csi
