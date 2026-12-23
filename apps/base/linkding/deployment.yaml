@@ -3,7 +3,8 @@ kind: Deployment
 metadata:
   name: linkding
 spec:
-  replicas: 0
+  replicas: 1
+  type: Recreate
   selector:
     matchLabels:
       app: linkding
@@ -39,4 +40,4 @@ spec:
       volumes:
         - name: linkding-data
           persistentVolumeClaim:
-            claimName: linkding-data-pvc
+            claimName: linkding-data-csi
