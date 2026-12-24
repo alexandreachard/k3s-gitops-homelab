@@ -6,3 +6,4 @@ resources:
   - configmap.yaml
   - service.yaml
   - storage.yaml
+  - storage-nfs.yaml
