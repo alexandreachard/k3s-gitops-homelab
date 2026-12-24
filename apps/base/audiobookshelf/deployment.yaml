@@ -15,9 +15,9 @@ spec:
         app: audiobookshelf
     spec:
       securityContext:
-        fsGroup: 1000 # node group ID
-        runAsUser: 1000 # node user ID
-        runAsGroup: 1000 # node group ID
+        fsGroup: 100
+        runAsUser: 1035 # NAS abs uid
+        runAsGroup: 100 # NAS Users gid
 
       containers:
         - name: audiobookshelf
@@ -54,9 +54,9 @@ spec:
             claimName: audiobookshelf-metadata-csi
         - name: audiobookshelf-audiobooks
           persistentVolumeClaim:
-            claimName: audiobookshelf-audiobooks
+            claimName: audiobookshelf-audiobooks-nfs
         - name: audiobookshelf-podcasts
           persistentVolumeClaim:
-            claimName: audiobookshelf-podcasts
+            claimName: audiobookshelf-podcasts-nfs
 
       restartPolicy: Always
