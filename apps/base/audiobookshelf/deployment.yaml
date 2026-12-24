@@ -2,8 +2,12 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: audiobookshelf
+  annotations:
+    kustomize.toolkit.fluxcd.io/force: enabled
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: audiobookshelf
@@ -46,10 +50,10 @@ spec:
       volumes:
         - name: audiobookshelf-config
           persistentVolumeClaim:
-            claimName: audiobookshelf-config
+            claimName: audiobookshelf-config-csi
         - name: audiobookshelf-metadata
           persistentVolumeClaim:
-            claimName: audiobookshelf-metadata
+            claimName: audiobookshelf-metadata-csi
         - name: audiobookshelf-audiobooks
           persistentVolumeClaim:
             claimName: audiobookshelf-audiobooks
